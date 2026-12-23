@@ -18,9 +18,9 @@ Business logic is not implemented yet.
 ## Next Steps
 
 - [ ] Profile Management
-  - [ ] Basic Data (First Name, Last Name, Address, Email, Phone Number)
-    - [ ] Add
-    - [ ] View
+  - [ ] Basic Data (First Name, Last Name, Address, Email, PhoneNumber)
+    - [X] Add
+    - [X] View
     - [ ] Edit
   - [ ] Skills (Name)
     - [ ] Add

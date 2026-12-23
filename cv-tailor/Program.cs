@@ -1,4 +1,8 @@
-﻿while (true)
+﻿using cv_tailor.Models;
+
+Profile? profile = null;
+
+while (true)
 {
     Console.WriteLine("\n");
     Console.WriteLine("================================ \n");
@@ -22,7 +26,7 @@
         case 0:
             return;
         case 1:
-            ProfileManagement();
+            ProfileManagement(ref profile);
             break;
         case 2:
             JobOfferManagement();
@@ -36,7 +40,7 @@
 
 
 
-static void ProfileManagement()
+static void ProfileManagement(ref Profile? profile)
 {
     bool backToMenu = false;
     while (!backToMenu)
@@ -64,7 +68,7 @@ static void ProfileManagement()
                 backToMenu = true;
                 break;
             case 1:
-                BasicDataManagement();
+                BasicDataManagement(ref profile);
                 break;
             case 2:
                 Console.WriteLine("Skills");
@@ -83,7 +87,7 @@ static void ProfileManagement()
     }
 }
 
-static void BasicDataManagement()
+static void BasicDataManagement(ref Profile? profile)
 {
     bool backToMenu = false;
     while (!backToMenu)
@@ -112,10 +116,41 @@ static void BasicDataManagement()
                 backToMenu = true;
                 break;
             case 1:
-                Console.WriteLine("Add");
+                if (profile == null)
+                {
+                    profile = new Profile();
+                    Console.Write("Your Name: ");
+                    profile.FirstName = Console.ReadLine() ?? "";
+                    Console.Write("Your LastName: ");
+                    profile.LastName = Console.ReadLine() ?? "";
+                    Console.Write("Your Address: ");
+                    profile.Address = Console.ReadLine() ?? "";
+                    Console.Write("Your Email: ");
+                    profile.Email = Console.ReadLine() ?? "";
+                    Console.Write("Your PhoneNumber: ");
+                    profile.PhoneNumber = Console.ReadLine() ?? "";
+                }
+                else
+                {
+                    Console.WriteLine("\n");
+                    Console.WriteLine("Profile already exists.");
+                }
                 break;
             case 2:
-                Console.WriteLine("View");
+                if (profile != null)
+                {
+                    Console.WriteLine("\n");
+                    Console.WriteLine($"Name: {profile.FirstName}");
+                    Console.WriteLine($"LastName: {profile.LastName}");
+                    Console.WriteLine($"Address: {profile.Address}");
+                    Console.WriteLine($"Email: {profile.Email}");
+                    Console.WriteLine($"PhoneNumber: {profile.PhoneNumber}");
+                }
+                else
+                {
+                    Console.WriteLine("\n");
+                    Console.WriteLine("Profile does not exist.");
+                }
                 break;
             case 3:
                 Console.WriteLine("Update");

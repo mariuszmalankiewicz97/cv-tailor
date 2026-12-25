@@ -21,7 +21,7 @@ Business logic is not implemented yet.
   - [ ] Basic Data (First Name, Last Name, Address, Email, PhoneNumber)
     - [X] Add
     - [X] View
-    - [ ] Edit
+    - [X] Edit
   - [ ] Skills (Name)
     - [ ] Add
     - [ ] View

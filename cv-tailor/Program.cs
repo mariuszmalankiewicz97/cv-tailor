@@ -1,4 +1,6 @@
-﻿using cv_tailor.UI;
+﻿using cv_tailor.Services;
+using cv_tailor.UI;
 
-MainMenu mainMenu = new MainMenu();
+ProfileService profileService = new ProfileService();
+MainMenu mainMenu = new MainMenu(profileService);
 mainMenu.Run();

@@ -1,25 +1,25 @@
-﻿namespace cv_tailor.UI
-{
-    public class ConsoleHelper
-    {
-        public void Title(string title)
-        {
-            Console.WriteLine("================================");
-            Console.WriteLine($"{title}");
-            Console.WriteLine("================================");
-        }
+﻿namespace cv_tailor.UI;
 
-        public int ReadInputValue(string prompt)
+public class ConsoleHelper
+{
+    public void Title(string title)
+    {
+        Console.WriteLine("================================");
+        Console.WriteLine($"{title}");
+        Console.WriteLine("================================");
+    }
+
+    public int ReadInputValue(string prompt)
+    {
+        while (true)
         {
-            while (true)
+            Console.Write(prompt);
+            if (int.TryParse(Console.ReadLine(), out int value))
             {
-                Console.Write(prompt);
-                if (int.TryParse(Console.ReadLine(), out int value))
-                {
-                    return value;
-                }
-                Console.WriteLine("Invalid input. Try again. \n");
+                return value;
             }
+            Console.WriteLine("Invalid input. Try again. \n");
         }
     }
 }
+

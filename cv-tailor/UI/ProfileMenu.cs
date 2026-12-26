@@ -1,33 +1,24 @@
 ﻿using cv_tailor.Models;
-using cv_tailor.UI;
 
 namespace cv_tailor.UI
 {
     public class ProfileMenu
     {
+        ConsoleHelper consoleHelper = new ConsoleHelper();
         public void Run(ref Profile? profile)
         {
 
             while (true)
             {
-                Console.WriteLine("\n");
-                Console.WriteLine("================================ \n");
-                Console.WriteLine("Profile management \n");
-                Console.WriteLine("================================");
-                Console.WriteLine("\n");
+                consoleHelper.Title("Profile Management");
                 Console.WriteLine("0. Back");
                 Console.WriteLine("1. Basic Data");
                 Console.WriteLine("2. Skills");
                 Console.WriteLine("3. Work Experience");
                 Console.WriteLine("4. Education");
                 Console.WriteLine("\n");
-                Console.Write("Choose an option: ");
-                if (!int.TryParse(Console.ReadLine(), out int menu))
-                {
-                    Console.WriteLine("\n");
-                    Console.WriteLine("Invalid input. Try again \n");
-                    continue;
-                }
+
+                int menu = consoleHelper.ReadInputValue("Choose an option: ");
                 switch (menu)
                 {
                     case 0:

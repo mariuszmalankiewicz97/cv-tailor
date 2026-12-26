@@ -4,14 +4,12 @@ namespace cv_tailor.UI
 {
     public class BasicDataMenu
     {
+        ConsoleHelper consoleHelper = new ConsoleHelper();
         public void Run(ref Profile? profile)
         {
             while (true)
             {
-                Console.WriteLine("\n");
-                Console.WriteLine("================================ \n");
-                Console.WriteLine("Basic Data Management\n");
-                Console.WriteLine("================================");
+                consoleHelper.Title("Basic Data Management");
                 Console.WriteLine("\n");
                 Console.WriteLine("0. Back");
                 Console.WriteLine("1. Add");
@@ -19,14 +17,9 @@ namespace cv_tailor.UI
                 Console.WriteLine("3. Update");
                 Console.WriteLine("4. Delete");
                 Console.WriteLine("\n");
-                Console.Write("Choose an option: ");
 
-                if (!int.TryParse(Console.ReadLine(), out int menu))
-                {
-                    Console.WriteLine("\n");
-                    Console.WriteLine("Invalid input. Try again. \n");
-                    continue;
-                }
+                int menu = consoleHelper.ReadInputValue("Choose an option: ");
+
                 switch (menu)
                 {
                     case 0:
@@ -100,10 +93,7 @@ namespace cv_tailor.UI
             bool backToMenu = false;
             while (!backToMenu)
             {
-                Console.WriteLine("\n");
-                Console.WriteLine("================================ \n");
-                Console.WriteLine("Update Basic Data\n");
-                Console.WriteLine("================================");
+                consoleHelper.Title("Update Basic Data");
                 Console.WriteLine("0. Back");
                 Console.WriteLine("1. Name");
                 Console.WriteLine("2. LastName");
@@ -111,12 +101,7 @@ namespace cv_tailor.UI
                 Console.WriteLine("4. Email");
                 Console.WriteLine("5. Phone Number");
 
-                if (!int.TryParse(Console.ReadLine(), out int menu))
-                {
-                    Console.WriteLine("\n");
-                    Console.WriteLine("Invalid input. Try again. \n");
-                    continue;
-                }
+                int menu = consoleHelper.ReadInputValue("Choose an option: ");
 
                 switch (menu)
                 {
